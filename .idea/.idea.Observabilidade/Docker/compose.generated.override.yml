@@ -1,0 +1,21 @@
+# This is a generated file. Not intended for manual editing.
+services:
+  observabilidade:
+    build:
+      context: "D:\\Estudo\\dotnet\\Observabilidade"
+      dockerfile: "Observabilidade/Dockerfile"
+      target: "base"
+    command: []
+    entrypoint:
+    - "dotnet"
+    - "/app/bin/Debug/net8.0/Observabilidade.dll"
+    environment:
+      ASPNETCORE_ENVIRONMENT: "Development"
+      DOTNET_USE_POLLING_FILE_WATCHER: "true"
+    image: "observabilidade:dev"
+    ports: []
+    volumes:
+    - "D:\\Estudo\\dotnet\\Observabilidade\\Observabilidade:/app:rw"
+    - "D:\\Estudo\\dotnet\\Observabilidade:/src:rw"
+    - "C:\\Users\\giova\\.nuget\\packages:/home/app/.nuget/packages"
+    working_dir: "/app"

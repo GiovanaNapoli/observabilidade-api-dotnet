@@ -1,0 +1,19 @@
+﻿services:
+  observabilidade:
+    image: observabilidade
+    build:
+      context: .
+      dockerfile: Observabilidade/Dockerfile
+    ports:
+      - "5011:8080"
+  prometheus:
+    image: prom/prometheus:latest
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+  grafana:
+    image: grafana/grafana:9.5.15
+    ports:
+      - "3000:3000"
+
